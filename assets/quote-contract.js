@@ -123,8 +123,8 @@
 
     h += art('其他約定', '<ol><li>本合約之修改或補充，應經雙方以書面同意。</li><li>甲方確認已於簽約前取得本合約，並有' + (o.review || 3) + '日以上之合理期間審閱全部條款。</li><li>本合約一式二份，雙方各執一份為憑。</li></ol>');
 
-    h += '<div class="qc-sign"><div><b>甲方（委託人）</b><br>名稱：' + blank('', 130) + '<br>負責人／代表人：' + blank('', 100) + '（簽章）<br>統一編號：' + blank('', 110) + '<br>地址：' + blank('', 150) + '<br>電話：' + blank('', 120) + '<br>Email：' + blank('', 130) + '</div>' +
-      '<div><b>乙方（受託人）</b><br>名稱：' + blank('', 130) + '<br>負責人／代表人：' + blank('', 100) + '（簽章）<br>統一編號：' + blank('', 110) + '<br>地址：' + blank('', 150) + '<br>電話：' + blank('', 120) + '<br>Email：' + blank('', 130) + '</div></div>';
+    h += '<div class="qc-sign"><div><b>甲方（委託人）</b><br>名稱：' + blank('', 130) + '<br>負責人／代表人：' + blank('', 100) + '（簽章）<br>統一編號（無則免填）：' + blank('', 90) + '<br>地址：' + blank('', 150) + '<br>電話：' + blank('', 120) + '<br>Email：' + blank('', 130) + '</div>' +
+      '<div><b>乙方（受託人，個人接案）</b><br>姓名：' + blank('', 130) + '（簽章）<br>身分證字號：' + blank('', 110) + '<br>地址：' + blank('', 150) + '<br>電話：' + blank('', 120) + '<br>Email：' + blank('', 130) + '</div></div>';
     h += '<p style="margin-top:14pt;text-align:center;letter-spacing:.3em">中華民國 ' + blank('', 30) + ' 年 ' + blank('', 24) + ' 月 ' + blank('', 24) + ' 日</p>';
 
     // 附件一
