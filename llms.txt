@@ -63,6 +63,7 @@
 - [美業怎麼被 AI 推薦](https://yc-axiom.pages.dev/industries/beauty-salon-geo/)：美髮、美甲、美睫的 GEO 做法
 - [餐飲業怎麼被 AI 推薦](https://yc-axiom.pages.dev/industries/restaurant-geo/)：餐廳、小吃、早午餐的 GEO 做法
 - [GEO 要多少錢](https://yc-axiom.pages.dev/articles/geo-cost/)：GEO 費用與做法
+- [球館預約網站怎麼做](https://yc-axiom.pages.dev/articles/court-booking-website/)：羽球館、運動場館線上預約的 7 個重點，附台中文羽羽球館案例
 - [台中店家怎麼被 AI 推薦](https://yc-axiom.pages.dev/articles/taichung-shop-ai-recommend/)：在地店家的 GEO 七個步驟
 - [舊網站要重做還是先修 SEO](https://yc-axiom.pages.dev/articles/fix-or-rebuild-website/)：五個問題判斷修或重做
 - [合作轉介](https://yc-axiom.pages.dev/partners/)：記帳士、設計師、開店顧問等合作夥伴轉介客戶
