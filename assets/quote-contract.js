@@ -46,8 +46,9 @@
 
     var h = '<div class="qc">';
     h += '<h1>網站設計製作' + (term ? '暨年度服務' : mAmt ? '暨月費服務' : '') + '合約書</h1><p class="qc-no">合約編號：' + e(no) + '</p>';
-    h += '<table class="qc-parties"><tr><td>委託人（甲方）</td><td>' + blank(A, 200) + '</td></tr>' +
-      '<tr><td>受託人（乙方）</td><td>' + SELF.name + '（' + SELF.brand + '）</td></tr></table>';
+    // 甲乙雙方資料一律留空，簽約時手寫
+    h += '<table class="qc-parties"><tr><td>委託人（甲方）</td><td>' + blank('', 200) + '</td></tr>' +
+      '<tr><td>受託人（乙方）</td><td>' + blank('', 200) + '</td></tr></table>';
     h += '<p>甲乙雙方就網站設計製作' + (term ? '及網站上線後之年度服務' : mAmt ? '及月費服務' : '') + '事宜，同意訂立本合約，條款如下：</p>';
 
     h += art('合約標的', '<p>乙方依本合約及附件一「報價明細」為甲方設計製作網站' + (o.site ? '（預計網址：' + e(o.site) + '）' : '') + '，並於驗收後交付網站檔案。附件一為本合約之一部分；附件一未列之項目，不在本合約範圍內，甲方另有需求時由雙方另行報價。' +
@@ -122,8 +123,8 @@
 
     h += art('其他約定', '<ol><li>本合約之修改或補充，應經雙方以書面同意。</li><li>甲方確認已於簽約前取得本合約，並有' + (o.review || 3) + '日以上之合理期間審閱全部條款。</li><li>本合約一式二份，雙方各執一份為憑。</li></ol>');
 
-    h += '<div class="qc-sign"><div><b>甲方（委託人）</b><br>名稱：' + blank(A, 130) + '<br>負責人／代表人：' + blank(e(p.rep || ''), 100) + '（簽章）<br>統一編號：' + blank(e(p.tax || ''), 110) + '<br>地址：' + blank(e(p.addr || ''), 150) + '<br>電話：' + blank(e(p.tel || ''), 120) + '<br>Email：' + blank(e(p.mail || ''), 130) + '</div>' +
-      '<div><b>乙方（受託人）</b><br>姓名：' + SELF.name + '（簽章）<br>品牌：' + SELF.brand + '<br>地址：' + blank('', 150) + '<br>電話：' + blank('', 120) + '<br>Email：' + SELF.mail + '<br>LINE：' + SELF.line + '</div></div>';
+    h += '<div class="qc-sign"><div><b>甲方（委託人）</b><br>名稱：' + blank('', 130) + '<br>負責人／代表人：' + blank('', 100) + '（簽章）<br>統一編號：' + blank('', 110) + '<br>地址：' + blank('', 150) + '<br>電話：' + blank('', 120) + '<br>Email：' + blank('', 130) + '</div>' +
+      '<div><b>乙方（受託人）</b><br>名稱：' + blank('', 130) + '<br>負責人／代表人：' + blank('', 100) + '（簽章）<br>統一編號：' + blank('', 110) + '<br>地址：' + blank('', 150) + '<br>電話：' + blank('', 120) + '<br>Email：' + blank('', 130) + '</div></div>';
     h += '<p style="margin-top:14pt;text-align:center;letter-spacing:.3em">中華民國 ' + blank('', 30) + ' 年 ' + blank('', 24) + ' 月 ' + blank('', 24) + ' 日</p>';
 
     // 附件一

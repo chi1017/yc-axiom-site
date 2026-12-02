@@ -1163,13 +1163,8 @@ function ycT(s) { return (YC_EN && YC_TX[s]) || s; }
         var adm = document.createElement('div'); adm.className = 'yc-q-admin';
         adm.innerHTML = '<p class="yc-q-admin-h">管理員：產生文件</p>' +
             '<label>合約期間<select data-c="term"><option value="0">買斷（只含一次性費用）</option><option value="1" selected>買斷＋1 年服務約</option><option value="2">買斷＋2 年服務約（年費 95 折）</option><option value="3">買斷＋3 年服務約（年費 9 折）</option></select></label>' +
-            '<details><summary>甲方資料（選填，空白可印出後手寫）</summary>' +
-            '<label>甲方名稱<input data-c="name" autocomplete="off" placeholder="公司或店名，預設帶入報價對象"></label>' +
-            '<label>負責人／聯絡人<input data-c="rep" autocomplete="off"></label>' +
-            '<label>統一編號（選填）<input data-c="tax" inputmode="numeric" maxlength="8" autocomplete="off"></label>' +
-            '<label>地址<input data-c="addr" autocomplete="off"></label>' +
-            '<label>電話<input data-c="tel" inputmode="tel" autocomplete="off"></label>' +
-            '<label>Email<input data-c="mail" type="email" autocomplete="off"></label>' +
+            '<details><summary>交付天數與網址（甲乙雙方資料在合約上一律留空，簽約時手寫）</summary>' +
+            '<label>客戶名稱（只用於檔名，不印在合約上）<input data-c="name" autocomplete="off" placeholder="預設帶入報價對象"></label>' +
             '<label>素材齊全後幾個工作天交付初稿<input data-c="days" type="number" min="1" value="14"></label>' +
             '<label>網址（網站預計使用的網域，選填）<input data-c="site" autocomplete="off" placeholder="www.example.com"></label></details>' +
             '<label>特別約定（選填，會印在報價單與合約上，例如簽約優惠、贈送項目）<textarea data-c="extra" rows="3"></textarea></label>' +
@@ -1188,7 +1183,7 @@ function ycT(s) { return (YC_EN && YC_TX[s]) || s; }
                     extra: cv('extra'), term: +cv('term'), party: { name: cv('name') || s.who, rep: cv('rep'), tax: cv('tax'), addr: cv('addr'), tel: cv('tel'), mail: cv('mail') }, days: +cv('days') || 14, site: cv('site') });
             };
             if (window.YCContract) return go();
-            var sc = document.createElement('script'); sc.src = (document.querySelector('script[src*="site.min.js"]') || {}).src.replace(/dist\/site\.min\.js.*$/, 'quote-contract.js?v=2026-11-28');
+            var sc = document.createElement('script'); sc.src = (document.querySelector('script[src*="site.min.js"]') || {}).src.replace(/dist\/site\.min\.js.*$/, 'quote-contract.js?v=2026-12-03');
             sc.onload = go; sc.onerror = function () { b.disabled = false; msg('合約程式載入失敗，請重新整理再試一次。'); }; document.head.appendChild(sc);
         };
     }
