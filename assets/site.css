@@ -2506,3 +2506,4 @@ body > nav { view-transition-name: yc-nav; }
 .yp-tbl tfoot td { border-bottom: 0; padding-top: 8px; font-weight: 700; color: var(--text-bright); }
 .yp-note { margin-top: 6px !important; font-size: 12.5px; }
 .yp-alt { margin-top: 14px !important; padding: 10px 12px; background: color-mix(in srgb, var(--accent) 8%, transparent); border-radius: var(--r-card, 4px); color: var(--text); }
+.shot-figure--phone { max-width: 320px; }
