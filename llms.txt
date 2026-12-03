@@ -34,7 +34,7 @@
 
 - [作品集](https://yc-axiom.pages.dev/works/)
 - [國文滿級分專業工作室網站案例](https://yc-axiom.pages.dev/works/chinese-win/)：教育品牌網站，整合 Google 登入會員、綠界線上付款自動開通、教材販售、會員直播與作文批改上傳
-- [文羽羽球館網站案例](https://yc-axiom.pages.dev/works/wenyu/)：台中神岡羽球場館預約網站，線上查空場與預約、月繳季繳年繳會員方案、Google／Apple／Email 登入與轉帳開通會員
+- [文羽羽球館網站案例](https://yc-axiom.pages.dev/works/wenyu/)：台中神岡羽球場館預約網站，線上查空場與預約、每週固定包場的四級會員方案、教練課程、羽球指南文章、Google／Apple／Email 登入
 - [補習班與教學品牌網站：會員、金流與教材販售怎麼規劃](https://yc-axiom.pages.dev/articles/education-website-membership-payment/)
 - [一人網頁設計工作室是什麼？YC AXIOM 為什麼把原始碼交給客人](https://yc-axiom.pages.dev/articles/yc-axiom-solo-web-design-studio/)
 - [網站搬家與從零做官網：YC AXIOM 前兩個真實案例學到的事](https://yc-axiom.pages.dev/articles/yc-axiom-first-two-website-cases/)
