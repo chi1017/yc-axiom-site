@@ -1303,3 +1303,43 @@ function ycT(s) { return (YC_EN && YC_TX[s]) || s; }
     window.addEventListener('pageswap', quiet);
     window.addEventListener('pagereveal', quiet);
 })();
+
+/* 自動更新：加到主畫面（或分頁開很久）時，回到網站會檢查有沒有新版本。
+   有新版、而且使用者沒有正在填的表單，就直接重新載入；有填到一半的內容，改成跳出提示讓使用者自己按。 */
+(function () {
+    if (!window.fetch || location.protocol !== 'https:') return;
+    var base = null, hiddenAt = 0, lastCheck = 0, typed = false, shown = false;
+    var standalone = (window.matchMedia && matchMedia('(display-mode: standalone)').matches) || navigator.standalone === true;
+    function get() {
+        return fetch('/version.txt?t=' + Date.now(), { cache: 'no-store' })
+            .then(function (r) { return r.ok ? r.text() : null; })
+            .then(function (t) { t = (t || '').trim(); return /^[0-9a-f]{7,40}$/.test(t) ? t : null; })
+            .catch(function () { return null; });
+    }
+    function tip() {
+        if (shown) return; shown = true;
+        var d = document.createElement('div');
+        d.className = 'yc-update'; d.setAttribute('role', 'status');
+        d.innerHTML = YC_EN ? '<span>A new version is available</span><button type="button">Update</button><button type="button" class="yc-update-x">Later</button>' : '<span>網站有新版本</span><button type="button">更新</button><button type="button" class="yc-update-x">稍後</button>';
+        d.querySelector('button').onclick = function () { location.reload(); };
+        d.querySelector('.yc-update-x').onclick = function () { d.remove(); };
+        document.body.appendChild(d);
+    }
+    function check() {
+        var now = Date.now();
+        if (base === null || now - lastCheck < 60000) return;
+        lastCheck = now;
+        get().then(function (v) {
+            if (!v || v === base) return;
+            if (typed || document.querySelector('.yc-printing')) tip(); else location.reload();
+        });
+    }
+    document.addEventListener('input', function (e) { if (e.isTrusted) typed = true; }, true);
+    get().then(function (v) { base = v; lastCheck = Date.now(); });
+    document.addEventListener('visibilitychange', function () {
+        if (document.hidden) { hiddenAt = Date.now(); return; }
+        if (standalone || Date.now() - hiddenAt > 30 * 60000) check();
+    });
+    window.addEventListener('pageshow', function (e) { if (e.persisted) { lastCheck = 0; check(); } });
+    window.addEventListener('focus', function () { if (standalone) check(); });
+})();

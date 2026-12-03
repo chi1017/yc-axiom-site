@@ -2513,3 +2513,7 @@ body > nav { view-transition-name: yc-nav; }
 .article-body .table-wrap thead th{font-weight:700;background:rgba(127,127,127,.08)}
 .article-body .table-wrap tbody tr:last-child td{border-bottom:0}
 .article-body .table-wrap td:first-child{font-weight:600;white-space:nowrap}
+.yc-update{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:9999;display:flex;align-items:center;gap:10px;padding:10px 12px 10px 18px;border-radius:999px;background:var(--text,#f4f1ea);color:var(--bg,#0b0a09);font-size:14px;box-shadow:0 10px 30px rgba(0,0,0,.3);white-space:nowrap}
+.yc-update button{border:0;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--bg,#0b0a09);color:var(--text,#f4f1ea)}
+.yc-update .yc-update-x{background:transparent;color:inherit;font-weight:400;opacity:.7}
+@media (min-width:900px){.yc-update{bottom:24px}}
