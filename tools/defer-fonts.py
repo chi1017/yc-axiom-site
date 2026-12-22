@@ -13,7 +13,7 @@ for f in subprocess.check_output(['git', 'ls-files', '*.html'], cwd=ROOT).decode
     if not m: continue
     url = html.unescape(re.search(r'href="([^"]+)"', m.group(0)).group(1))
     js = ('<script id="yc-webfont">/* 字型等頁面顯示後才下載，主要內容不用等字型 */(function(){var u=' + repr(url).replace("'", '"') +
-          ';function a(){var l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l);}'
+          ';function a(){[u.replace("&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700",""),"https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&display=optional"].forEach(function(h){var l=document.createElement("link");l.rel="stylesheet";l.href=h;document.head.appendChild(l);});}'
           'if(document.readyState==="complete")a();else addEventListener("load",function(){setTimeout(a,0);});})();</script>')
     # 首頁也一樣：開場標語的字在 1.35 秒後才逐字出現，字型通常在那之前就下載完
     s = s[:m.start()] + js + s[m.end():]
