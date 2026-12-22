@@ -225,6 +225,7 @@ export function tokens(s, eff) {
   const pA = ((Q.plans || []).find((p) => p.id === 'A') || {}).price || 0;
   const startFrom = pA + ['copy', 'geoschema', 'geobot', 'geollms', 'geogbp'].reduce((t, id) => t + ip(id, 'A'), 0);
   return {
+    _quote: Q,
     start_from: money(startFrom), seo_from: money(ip('seorep', 'N')), geo_from: money(ip('geopack', 'N')),
     start_num: String(startFrom), seo_num: String(ip('seorep', 'N')), geo_num: String(ip('geopack', 'N')), custom_num: String(pA),
     from: money(sm), multi_from: money(mm),
@@ -272,13 +273,34 @@ export function tokensEn(s, eff) {
 }
 
 const TOKEN_RE = /\{\{yc:([a-z_]+)\}\}/g;
+// 報價價目的動態標記：{{yc:q:項目[*數量]:方案}} 單項金額；{{yc:sum:方案:項目,項目*數量}} 套裝合計（含方案起價）
+// {{yc:calc:算式}}：算式裡的 項目.方案 換成價目金額，plan.方案 換成方案起價，例如 seoopt.N+geopack.N-seogeo.N
+const QTOKEN_RE = /\{\{yc:(q|sum|calc):([A-Za-z0-9_:,*+./() -]+)\}\}/g;
+function quotePrice(Q, spec, plan, m) {
+  const [id, n] = spec.split('*'); const x = (Q.items || []).find((i) => i.id === id);
+  if (!x || !x.p || x.p[plan] == null) throw new Error('價目裡找不到 ' + id + '（方案 ' + plan + '）：' + m);
+  return x.p[plan] * (n ? Number(n) : 1);
+}
 export function render(text, tok) {
+  const Q = tok._quote;
+  if (Q) text = text.replace(QTOKEN_RE, (m, kind, rest) => {
+    const parts = rest.split(':');
+    if (kind === 'q') return money(quotePrice(Q, parts[0], parts[1] || 'N', m));
+    if (kind === 'calc') {
+      const ex = rest.replace(/([a-z][a-z0-9]*)\.([A-Z])/g, (mm, id, pl) => String(id === 'plan' ? (((Q.plans || []).find((p) => p.id === pl) || {}).price || 0) : quotePrice(Q, id, pl, m)));
+      if (!/^[0-9+\-*/(). ]+$/.test(ex)) throw new Error('價格算式不正確：' + m);
+      return money(Math.round(Function('return (' + ex + ')')()));
+    }
+    const plan = parts[0], ids = (parts[1] || '').split(',').filter(Boolean);
+    const base = ((Q.plans || []).find((p) => p.id === plan) || {}).price || 0;
+    return money(ids.reduce((t, sp) => t + quotePrice(Q, sp, plan, m), base));
+  });
   return text.replace(TOKEN_RE, (m, k) => {
     if (!(k in tok)) throw new Error('未知的價格標記 ' + m);
     return tok[k];
   });
 }
-export const hasTokens = (text) => /\{\{yc:[a-z_]+\}\}/.test(text);
+export const hasTokens = (text) => /\{\{yc:[a-z_]+\}\}|\{\{yc:(q|sum|calc):/.test(text);
 
 // 公告列與卡片文字裡可以用的變數
 export function promoVars(s, eff) {

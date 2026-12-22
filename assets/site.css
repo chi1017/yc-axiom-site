@@ -2597,3 +2597,18 @@ html[lang="en"] .nav-links{gap:clamp(14px,1.6vw,26px)}
 @media (max-width:760px){.rh-stage-list a.rh-stage-alt{display:block;padding:0 0 0 4px}}
 
 @media (max-width: 768px) { .social-float { display: none !important; } }
+/* 手機表頭：中英切換與深淺色放進選單，表頭只留標誌與選單 */
+@media (max-width: 768px) {
+  .has-tabbar .nav-right .lang-toggle, .has-tabbar .nav-right .theme-toggle { display: none; }
+  .mobile-prefs .mobile-theme { font: inherit; background: none; cursor: pointer; }
+}
+.sp-steps,.sp-facts-tbl{margin-top:48px}
+.sp-steps ol{padding-left:1.4em;line-height:1.9;color:var(--text)}
+.sp-facts-tbl .sp-note{font-size:13.5px;color:var(--text-dim);margin-top:10px}
+.sp-facts-tbl .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:var(--r-card,14px)}
+.sp-facts-tbl table{width:100%;min-width:520px;border-collapse:collapse;font-size:14.5px}
+.sp-facts-tbl th,.sp-facts-tbl td{padding:11px 14px;text-align:left;border-bottom:1px solid var(--border)}
+.sp-facts-tbl thead th{background:rgba(var(--accent-rgb),.06);font-weight:700;color:var(--text-bright)}
+.sp-facts-tbl tbody tr:last-child td{border-bottom:0}
+.sp-facts-tbl td:nth-child(2){white-space:nowrap;color:var(--accent);font-weight:600}
+@media (max-width:600px){.sp-facts-tbl table{min-width:0;font-size:13px}.sp-facts-tbl th,.sp-facts-tbl td{padding:9px 8px;vertical-align:top}.sp-facts-tbl td:nth-child(2){white-space:normal}.sp-facts-tbl td:first-child{width:38%}}

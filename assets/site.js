@@ -605,7 +605,8 @@ function ycT(s) { return (YC_EN && YC_TX[s]) || s; }
    只在手機寬度顯示；選單鍵打開原本的全螢幕選單，Threads、Instagram 移到選單最下面。 ── */
 (function () {
     'use strict';
-    if (/\/admin\//.test(location.pathname) || document.getElementById('yc-tabbar')) return;
+    if (/\/admin\//.test(location.pathname)) return;
+    var preset = document.getElementById('yc-tabbar');   // 頁面裡已經寫好分頁列（直接顯示，不用等程式）：只補上互動
     var mm = document.getElementById('mobile-menu');
     var me = document.querySelector('script[src*="assets/site.js"], script[src*="assets/dist/site.min.js"]');
     var root = me ? new URL(me.src.indexOf('/assets/dist/') > -1 ? '../../' : '../', me.src).href : location.origin + '/';
@@ -621,6 +622,8 @@ function ycT(s) { return (YC_EN && YC_TX[s]) || s; }
         { k: 'line', href: lineA ? lineA.getAttribute('href') : '', label: ycT('LINE 諮詢'), icon: lineA && lineA.querySelector('svg') ? lineA.querySelector('svg').outerHTML.replace(/width="\d+"/, 'width="24"').replace(/height="\d+"/, 'height="24"') : '' },
         { k: 'menu', label: ycT('選單'), icon: ico('<path d="M4 7h16M4 12h16M4 17h16"/>') }
     ];
+    var nav = preset;
+    if (!nav) {
     var nav = document.createElement('div');   // 不用 <nav>：網站樣式裡的 nav 規則是給上方導覽列的
     nav.id = 'yc-tabbar'; nav.className = 'tabbar'; nav.setAttribute('role', 'navigation'); nav.setAttribute('aria-label', ycT('主要分頁'));
     tabs.forEach(function (t) {
@@ -641,6 +644,7 @@ function ycT(s) { return (YC_EN && YC_TX[s]) || s; }
         nav.appendChild(el);
     });
     document.body.appendChild(nav);
+    }
     document.documentElement.classList.add('has-tabbar');
     // 返回鍵（首頁以外）：從本站其他頁進來就回上一頁；直接打開（或從主畫面的 App 打開）就回上一層
     var inner = document.querySelector('nav .nav-inner');

@@ -233,6 +233,11 @@ def alternates(path):
 def add_alt_and_toggle(text, path, toggle):
     text = re.sub(r'<link rel="alternate" hreflang="[^"]*" href="[^"]*">', '', text)
     text = re.sub(r'<a class="lang-toggle"[^>]*>[^<]*</a>', '', text)
+    # 手機選單裡的中英切換：跟表頭的切換連到同一頁
+    hm = re.search(r'href="([^"]*)"', toggle); en_target = 'hreflang="en"' in toggle
+    if hm:
+        ml = '<a class="mobile-social-a mobile-lang" href="' + hm.group(1) + '" ' + ('hreflang="en" lang="en">English' if en_target else 'hreflang="zh-Hant" lang="zh-Hant">中文版') + '</a>'
+        text = re.sub(r'<a class="mobile-social-a mobile-lang"[^>]*>[^<]*</a>', lambda _m: ml, text)
     text = text.replace('</head>', alternates(path) + '</head>', 1)
     m = re.search(r'(<div class="nav-right">\s*)', text)
     if m:
@@ -264,6 +269,7 @@ def main():
             m['content'] = 'en_US'
         out = str(soup)
         out = re.sub(r'<a [^>]*class="lang-toggle"[^>]*>[^<]*</a>', TOGGLE_EN.format(href=path), out)
+        out = re.sub(r'<a [^>]*class="mobile-social-a mobile-lang"[^>]*>[^<]*</a>', lambda _m: '<a class="mobile-social-a mobile-lang" href="' + path + '" hreflang="zh-Hant" lang="zh-Hant">中文版</a>', out)
         # 從英文版官網打開編輯器：介面用英文
         def _ui(m):
             u = m.group(1)
