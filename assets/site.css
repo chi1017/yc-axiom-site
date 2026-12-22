@@ -2612,3 +2612,4 @@ html[lang="en"] .nav-links{gap:clamp(14px,1.6vw,26px)}
 .sp-facts-tbl tbody tr:last-child td{border-bottom:0}
 .sp-facts-tbl td:nth-child(2){white-space:nowrap;color:var(--accent);font-weight:600}
 @media (max-width:600px){.sp-facts-tbl table{min-width:0;font-size:13px}.sp-facts-tbl th,.sp-facts-tbl td{padding:9px 8px;vertical-align:top}.sp-facts-tbl td:nth-child(2){white-space:normal}.sp-facts-tbl td:first-child{width:38%}}
+.reveal.rv-now{transition:none !important;opacity:1 !important;transform:none !important;filter:none !important}
