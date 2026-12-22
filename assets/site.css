@@ -1,3 +1,8 @@
+/* 字型替身：網頁字型下載前先用尺寸調成一樣的系統字，字型換上時版面不會跳動 */
+@font-face{font-family:'YC Sans Fallback';src:local('Arial'),local('ArialMT'),local('Helvetica'),local('Liberation Sans'),local('Roboto');font-weight:100 550;size-adjust:101.2%;ascent-override:95.8%;descent-override:24.7%;line-gap-override:0%}
+@font-face{font-family:'YC Sans Fallback';src:local('Arial Bold'),local('Arial-BoldMT'),local('Helvetica Bold'),local('Liberation Sans Bold'),local('Roboto Bold');font-weight:551 900;size-adjust:101.2%;ascent-override:95.8%;descent-override:24.7%;line-gap-override:0%}
+@font-face{font-family:'YC Serif Fallback';src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Times'),local('Liberation Serif');size-adjust:113.6%;ascent-override:86.1%;descent-override:22.4%;line-gap-override:0%}
+@font-face{font-family:'YC Cinzel Fallback';src:local('Times New Roman'),local('TimesNewRomanPSMT'),local('Times'),local('Liberation Serif');size-adjust:121.5%;ascent-override:80.3%;descent-override:30.6%;line-gap-override:0%}
 
         :root {
             /* 深色沉穩：墨黑 / 深咖啡 / 暖灰，黃銅金點綴（配合草寫 YC 標誌） */
@@ -18,8 +23,8 @@
             --text: #DDD8CE;
             --text-dim: #9C9686;
             --text-bright: #F5F2EA;
-            --f-display: 'Fraunces', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
-            --f-ui: 'Instrument Sans', 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', sans-serif;  /* 中文用裝置內建字體（iPhone／Mac 蘋方、Android 思源黑體、Windows 微軟正黑），不另外下載，頁面更快 */
+            --f-display: 'Fraunces', 'YC Serif Fallback', 'Noto Serif TC', 'Songti TC', 'PMingLiU', serif;
+            --f-ui: 'Instrument Sans', 'YC Sans Fallback', 'PingFang TC', 'Noto Sans TC', 'Noto Sans CJK TC', 'Microsoft JhengHei', sans-serif;  /* 中文用裝置內建字體（iPhone／Mac 蘋方、Android 思源黑體、Windows 微軟正黑），不另外下載，頁面更快 */
         }
 
         * { margin: 0; padding: 0; box-sizing: border-box; }
@@ -168,7 +173,7 @@
         .nav-logo:hover .nav-logo-img { border-color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
         .nav-logo img { width: 100%; height: 100%; object-fit: cover; }
         /* 品牌字：和名片一致（YC AXIOM 用 Cinzel 古典羅馬體、金色漸層、寬字距；品牌與工程用宋體） */
-        .nav-logo-name { font-family: 'Cinzel', var(--f-display); font-weight: 500; font-size: 18px; letter-spacing: 0.2em; line-height: 1.1; color: #D8C18A; background: linear-gradient(180deg, #F3E6BF 0%, #D8C18A 45%, #A88A55 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+        .nav-logo-name { font-family: 'Cinzel', 'YC Cinzel Fallback', var(--f-display); font-weight: 500; font-size: 18px; letter-spacing: 0.2em; line-height: 1.1; color: #D8C18A; background: linear-gradient(180deg, #F3E6BF 0%, #D8C18A 45%, #A88A55 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
         .nav-logo-sub { font-family: 'Noto Serif TC', 'Songti TC', serif; font-weight: 600; font-size: 11.5px; color: rgba(var(--accent-rgb), 0.85); margin-top: 5px; letter-spacing: 0.42em; }
 
         .nav-links { display: flex; align-items: center; gap: 40px; list-style: none; }
@@ -2517,3 +2522,23 @@ body > nav { view-transition-name: yc-nav; }
 .yc-update button{border:0;border-radius:999px;padding:6px 14px;font:inherit;font-weight:700;cursor:pointer;background:var(--bg,#0b0a09);color:var(--text,#f4f1ea)}
 .yc-update .yc-update-x{background:transparent;color:inherit;font-weight:400;opacity:.7}
 @media (min-width:900px){.yc-update{bottom:24px}}
+.qi{display:grid;gap:18px;margin-top:6px;text-align:left}
+.qi-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.qi-f{display:grid;gap:8px;border:0;padding:0;margin:0;min-width:0}
+.qi-f>span,.qi-f>legend{font-size:14px;color:var(--text-dim,#9C9686);letter-spacing:.04em;padding:0}
+.qi input:not([type=checkbox]),.qi select,.qi textarea{width:100%;font:inherit;font-size:16px;color:var(--text,#EDE8DE);background:rgba(255,255,255,.03);border:1px solid var(--line,rgba(181,155,106,.28));border-radius:10px;padding:12px 14px;transition:border-color .2s,background .2s}
+.qi input:focus,.qi select,.qi textarea:focus{outline:none}
+.qi input:focus-visible,.qi select:focus-visible,.qi textarea:focus-visible{border-color:var(--accent,#B59B6A);background:rgba(181,155,106,.06)}
+.qi select option{color:#111}
+.qi textarea{resize:vertical;min-height:84px}
+.qi-chips{display:flex;flex-wrap:wrap;gap:10px}
+.qi-chips label{position:relative;cursor:pointer}
+.qi-chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.qi-chips span{display:inline-block;padding:9px 16px;border:1px solid var(--line,rgba(181,155,106,.28));border-radius:999px;font-size:14px;transition:all .2s}
+.qi-chips input:checked+span{background:#D8C18A;border-color:#D8C18A;color:#14110D;font-weight:700}
+.qi-chips input:focus-visible+span{outline:2px solid var(--accent,#B59B6A);outline-offset:2px}
+.qi-actions{display:flex;gap:12px;flex-wrap:wrap}
+.qi-actions .btn-line,.qi-actions .btn-secondary{flex:1 1 180px;justify-content:center;margin:0}
+.qi-note{font-size:13px;color:var(--text-dim,#9C9686);margin:0}
+.qi-note.is-err{color:#e88}
+@media (max-width:600px){.qi-row{grid-template-columns:1fr}}

@@ -766,6 +766,34 @@ function ycT(s) { return (YC_EN && YC_TX[s]) || s; }
         a.href = 'https://line.me/R/oaMessage/' + LINE_ID + '/?' + encodeURIComponent(msg);
     }, true);
 
+    // 1b. 聯絡頁快速詢問：不存資料庫，把填的內容整理成訊息，交給 LINE 或 Email 送出
+    var qi = document.getElementById('quick-inquiry');
+    if (qi) qi.addEventListener('submit', function (e) {
+        e.preventDefault();
+        var via = (e.submitter && e.submitter.getAttribute('data-via')) || 'line';
+        var f = qi.elements, note = qi.querySelector('.qi-note');
+        var name = (f.name.value || '').trim();
+        if (!name) { note.textContent = YC_EN ? 'Please tell us your name.' : '請先填寫怎麼稱呼你。'; note.classList.add('is-err'); f.name.focus(); return; }
+        note.classList.remove('is-err');
+        var needs = Array.prototype.filter.call(qi.querySelectorAll('input[name=need]'), function (c) { return c.checked; }).map(function (c) { return (c.nextElementSibling && c.nextElementSibling.textContent) || c.value; });
+        var L = YC_EN ? ['Hi, I\'d like a quote.', 'Name', 'Business', 'Interested in', 'Budget', 'Notes', 'Not sure'] : ['你好，我想詢問網站服務。', '稱呼', '店名／行業', '想做', '預算', '補充', '還不確定'];
+        var lines = [L[0], L[1] + '：' + name];
+        if (f.biz.value.trim()) lines.push(L[2] + '：' + f.biz.value.trim());
+        lines.push(L[3] + '：' + (needs.length ? needs.join('、') : L[6]));
+        lines.push(L[4] + '：' + (f.budget.value || L[6]));
+        if (f.note.value.trim()) lines.push(L[5] + '：' + f.note.value.trim());
+        var msg = lines.join('\n');
+        ga('quick_inquiry', { via: via, needs: needs.join(',') || 'none' });
+        try { navigator.clipboard && navigator.clipboard.writeText(msg); } catch (err) {}
+        if (via === 'mail') {
+            location.href = 'mailto:ycaxiom@gmail.com?subject=' + encodeURIComponent((YC_EN ? 'Website inquiry: ' : '網站詢問：') + name) + '&body=' + encodeURIComponent(msg);
+            note.textContent = YC_EN ? 'Your email app is opening. Just press send.' : '正在打開 Email，按傳送就完成了。';
+        } else {
+            window.open('https://line.me/R/oaMessage/' + LINE_ID + '/?' + encodeURIComponent(msg), '_blank', 'noopener');
+            note.textContent = YC_EN ? 'LINE is opening with your message ready. The text is also copied, in case you need to paste it.' : '正在打開 LINE，訊息已經幫你填好，按傳送即可。內容也已複製，需要時可以直接貼上。';
+        }
+    });
+
     // 2. 文章目錄：文章頁小標有 4 個以上，就在第一個小標前放一個可收合的目錄
     // 服務頁與行業頁：大標 4 個以上，也放一個段落目錄
     if (/\/(services|industries)\/[^/]+\/?$/.test(location.pathname)) {
@@ -1255,6 +1283,20 @@ function ycT(s) { return (YC_EN && YC_TX[s]) || s; }
         if (i < 0) return;
         var inp = f.querySelector('.yc-q-item[data-i="' + i + '"] input'); if (inp) inp.checked = true;
         if (m[1] && Q.items[i].unit === 'qty') qty[i] = Math.max(1, Math.min(Q.items[i].max || 10, +m[1] || 1));
+    });
+    // 複製試算連結：把方案與勾選項目放進網址，對方打開就看到同一份試算（不存任何資料）
+    var lb = $('link');
+    if (lb) lb.addEventListener('click', function () {
+        var picks = [];
+        Q.items.forEach(function (x, i) {
+            var inp = f.querySelector('.yc-q-item[data-i="' + i + '"] input');
+            if (!inp || !inp.checked || inp.disabled || inp.dataset.auto || !x.id) return;
+            picks.push(x.id + (x.unit === 'qty' && qty[i] > 1 ? ':' + qty[i] : ''));
+        });
+        var u = location.origin + location.pathname + '?plan=' + encodeURIComponent(plan().id) + (picks.length ? '&pick=' + picks.map(encodeURIComponent).join(',') : '');
+        var done = function (ok) { $('msg').textContent = ok ? (en ? 'Link copied. Anyone who opens it sees this same estimate.' : '連結已複製，對方打開就會看到同一份試算。') : u; };
+        ga('quote_link');
+        if (navigator.clipboard) navigator.clipboard.writeText(u).then(function () { done(true); }, function () { done(false); }); else done(false);
     });
     draw();
 })();

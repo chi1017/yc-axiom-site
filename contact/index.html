@@ -18,7 +18,7 @@
     };
     (function () {
         function load() { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NFG74RGJTE'; document.head.appendChild(s); }
-        window.addEventListener('load', function () { setTimeout(load, 1500); });
+        var go = function () { if (go.d) return; go.d = 1; load(); }; ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (e) { addEventListener(e, go, { once: true, passive: true }); }); window.addEventListener('load', function () { setTimeout(go, 8000); });
     })();
     // Lead clicks: LINE, Google Form, Email
     document.addEventListener('click', function (e) {
@@ -63,7 +63,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <script id="yc-webfont">/* 字型等頁面顯示後才下載，主要內容不用等字型 */(function(){var u="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&family=Cinzel:wght@500&family=Noto+Serif+TC:wght@600&display=swap";function a(){var l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l);}if(document.readyState==="complete")a();else addEventListener("load",function(){setTimeout(a,0);});})();</script>
     <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&family=Cinzel:wght@500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="../assets/dist/site.min.css?v=d0fa13c81b">
+<link rel="stylesheet" href="../assets/dist/site.min.css?v=3f9f4e2c89">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -255,6 +255,30 @@
                 <h2>最快的聯絡方式</h2>
                 <p class="contact-cta-lead">加 LINE 直接說明你的需求，我們會在工作日 24 小時內回覆。免費諮詢、免費報價，不用先填一大堆表單。</p>
                 <a class="btn-line" href="https://line.me/R/ti/p/%40788cblaq" target="_blank" rel="noopener"><svg class="line-ico" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2C6.48 2 2 5.74 2 10.34c0 4.12 3.56 7.57 8.37 8.22.33.07.77.22.88.5.1.25.07.65.03.9l-.14.85c-.04.25-.2.99.87.54 1.07-.45 5.77-3.4 7.87-5.82C21.3 13.9 22 12.2 22 10.34 22 5.74 17.52 2 12 2z"/></svg><span>用 LINE 聯絡　@788cblaq</span></a>
+                <div class="contact-cta-divider"><span>不想加好友？30 秒快速詢問</span></div>
+                <form class="qi" id="quick-inquiry" novalidate>
+                    <div class="qi-row">
+                        <label class="qi-f"><span>怎麼稱呼你</span><input name="name" autocomplete="name" placeholder="例如：王先生" required></label>
+                        <label class="qi-f"><span>店名或行業</span><input name="biz" autocomplete="organization" placeholder="例如：台中早午餐店"></label>
+                    </div>
+                    <fieldset class="qi-f"><legend>想做什麼（可複選）</legend>
+                        <div class="qi-chips">
+                            <label><input type="checkbox" name="need" value="新網站"><span>新網站</span></label>
+                            <label><input type="checkbox" name="need" value="舊網站改版"><span>舊網站改版</span></label>
+                            <label><input type="checkbox" name="need" value="SEO"><span>SEO</span></label>
+                            <label><input type="checkbox" name="need" value="GEO（被 AI 推薦）"><span>GEO（被 AI 推薦）</span></label>
+                            <label><input type="checkbox" name="need" value="網站租用"><span>網站租用</span></label>
+                            <label><input type="checkbox" name="need" value="還不確定"><span>還不確定</span></label>
+                        </div>
+                    </fieldset>
+                    <label class="qi-f"><span>預算範圍</span><select name="budget"><option value="">還不確定</option><option>1 萬以內</option><option>1～3 萬</option><option>3～5 萬</option><option>5 萬以上</option><option>想用月租</option></select></label>
+                    <label class="qi-f"><span>想補充的（選填）</span><textarea name="note" rows="3" placeholder="例如：現在的網站網址、想參考的網站、希望上線時間"></textarea></label>
+                    <div class="qi-actions">
+                        <button type="submit" class="btn-line qi-line" data-via="line"><span>用 LINE 送出</span></button>
+                        <button type="submit" class="btn-secondary qi-mail" data-via="mail">用 Email 送出</button>
+                    </div>
+                    <p class="qi-note" role="status" aria-live="polite">送出時會幫你把內容整理好，打開 LINE 或 Email 後按傳送即可。</p>
+                </form>
                 <div class="contact-cta-divider"><span>或者</span></div>
                 <p class="contact-cta-lead">已經確定要合作？填寫完整的需求問卷（約 8–12 分鐘），一次把品牌調性與需求說清楚，減少來回修改的時間。不確定的欄位可以先填「不確定」。</p>
                 <a class="btn-secondary contact-cta-form" href="https://forms.gle/fuvoujuHqNtrMmYK7" target="_blank" rel="noopener">填寫網站建置需求表 ↗</a>
@@ -292,7 +316,7 @@
             </div>
         </div>
     
-        <div class="sp-related reveal" style="margin-bottom:20px"><h2 class="sp-h2 sp-h2--sm">真實案例</h2><ul><li><a href="../works/imassage/">iMassage 專業按摩：Weebly 搬到 WordPress，全站內容、服務價目與聯絡資訊完整保留 →</a></li><li><a href="../works/xiaofang/">小方光影設計（高雄攝影團隊）：從零建置多頁官網，作品、課程與三地據點分頁呈現 →</a></li><li><a href="../works/chinese-win/">國文滿級分專業工作室（教育品牌）：會員登入、線上金流自動開通、教材販售與作文批改整合成一個網站 →</a></li></ul></div>
+        <div class="sp-related reveal" style="margin-bottom:20px"><h2 class="sp-h2 sp-h2--sm">真實案例</h2><ul><li><a href="../works/imassage/">iMassage 專業按摩：Weebly 搬到 WordPress，全站內容、服務價目與聯絡資訊完整保留 →</a></li><li><a href="../works/xiaofang/">小方光影設計（高雄攝影團隊）：從零建置多頁官網，作品、課程與三地據點分頁呈現 →</a></li><li><a href="../works/wenyu/">文羽羽球館（運動場館）：8 面場地線上查空場與預約、每週固定包場會員、教練課程與羽球指南 →</a></li><li><a href="../works/chinese-win/">國文滿級分專業工作室（教育品牌）：會員登入、線上金流自動開通、教材販售與作文批改整合成一個網站 →</a></li></ul></div>
         <div class="sp-related reveal"><h2 class="sp-h2 sp-h2--sm">相關連結</h2><ul><li><a href="../services/">服務項目 →</a></li><li><a href="../pricing/">定價與方案 →</a></li><li><a href="../works/">作品集 →</a></li><li><a href="../taichung-web-design/">台中網頁設計 →</a></li></ul></div>
     </div>
 </section>
@@ -333,6 +357,6 @@
         </div>
     </div>
 </footer>
-<script src="../assets/dist/site.min.js?v=bb53a16909" defer></script>
+<script src="../assets/dist/site.min.js?v=ff204ae469" defer></script>
 </body>
 </html>

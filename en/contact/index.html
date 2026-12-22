@@ -19,7 +19,7 @@
     };
     (function () {
         function load() { var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=G-NFG74RGJTE'; document.head.appendChild(s); }
-        window.addEventListener('load', function () { setTimeout(load, 1500); });
+        var go = function () { if (go.d) return; go.d = 1; load(); }; ['pointerdown', 'keydown', 'touchstart', 'scroll'].forEach(function (e) { addEventListener(e, go, { once: true, passive: true }); }); window.addEventListener('load', function () { setTimeout(go, 8000); });
     })();
     // Lead clicks: LINE, Google Form, Email
     document.addEventListener('click', function (e) {
@@ -64,7 +64,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <script id="yc-webfont">/* 字型等頁面顯示後才下載，主要內容不用等字型 */(function(){var u="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&family=Cinzel:wght@500&family=Noto+Serif+TC:wght@600&display=swap";function a(){var l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l);}if(document.readyState==="complete")a();else addEventListener("load",function(){setTimeout(a,0);});})();</script>
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Space+Mono:wght@400;700&amp;family=Cinzel:wght@500&amp;family=Noto+Serif+TC:wght@600&amp;display=swap" rel="stylesheet"/></noscript>
-<link href="/assets/dist/site.min.css?v=d0fa13c81b" rel="stylesheet"/>
+<link href="/assets/dist/site.min.css?v=3f9f4e2c89" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yc-axiom.pages.dev/en/"}, {"@type": "ListItem", "position": 2, "name": "Contact", "item": "https://yc-axiom.pages.dev/en/contact/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "ProfessionalService", "name": "YC AXIOM", "alternateName": "YC D.S.", "image": "https://yc-axiom.pages.dev/og-image.png", "@id": "https://yc-axiom.pages.dev/en/#organization", "url": "https://yc-axiom.pages.dev/en/", "email": "ycaxiom@gmail.com", "priceRange": "$$$", "address": {"@type": "PostalAddress", "addressCountry": "TW", "addressLocality": "Taichung"}, "areaServed": ["Taichung", "Taipei", "New Taipei", "Taiwan"], "openingHoursSpecification": {"@type": "OpeningHoursSpecification", "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], "opens": "09:00", "closes": "18:00"}, "contactPoint": {"@type": "ContactPoint", "contactType": "customer service", "email": "ycaxiom@gmail.com", "availableLanguage": "zh-TW"}, "knowsAbout": ["Business Web Design", "Brand Websites", "E-commerce Web Design", "Responsive Web Design", "SEO", "GEO / AI Search Optimization", "UI/UX Design", "Website Audits & Rescue", "Website Redesign", "Online Booking Integration"], "sameAs": ["https://www.instagram.com/yc_axiom/", "https://www.threads.com/@yc_axiom"], "description": "YC AXIOM is a Taiwan-based studio focused on brand web design and front-end engineering, building polished websites for retail, food and beverage, education, tourism and many other industries."}</script>
 <link href="https://yc-axiom.pages.dev/contact/" hreflang="zh-Hant" rel="alternate"/><link href="https://yc-axiom.pages.dev/en/contact/" hreflang="en" rel="alternate"/><link href="https://yc-axiom.pages.dev/contact/" hreflang="x-default" rel="alternate"/></head>
@@ -163,6 +163,30 @@
 <h2>The fastest way to reach us</h2>
 <p class="contact-cta-lead">Add us on LINE and tell us what you need; we reply within 24 hours on working days. Free consultation, free quote, no long forms.</p>
 <a class="btn-line" href="https://line.me/R/ti/p/%40788cblaq" rel="noopener" target="_blank"><svg aria-hidden="true" class="line-ico" focusable="false" height="22" viewbox="0 0 24 24" width="22"><path d="M12 2C6.48 2 2 5.74 2 10.34c0 4.12 3.56 7.57 8.37 8.22.33.07.77.22.88.5.1.25.07.65.03.9l-.14.85c-.04.25-.2.99.87.54 1.07-.45 5.77-3.4 7.87-5.82C21.3 13.9 22 12.2 22 10.34 22 5.74 17.52 2 12 2z" fill="currentColor"></path></svg><span>Message @788cblaq on LINE</span></a>
+<div class="contact-cta-divider"><span>Rather not add us on LINE? Quick 30-second inquiry</span></div>
+<form class="qi" id="quick-inquiry" novalidate="">
+<div class="qi-row">
+<label class="qi-f"><span>Your name</span><input autocomplete="name" name="name" placeholder="e.g. Mr. Wang" required=""/></label>
+<label class="qi-f"><span>Business name or type</span><input autocomplete="organization" name="biz" placeholder="e.g. brunch café in Taichung"/></label>
+</div>
+<fieldset class="qi-f"><legend>What do you need? (choose any)</legend>
+<div class="qi-chips">
+<label><input name="need" type="checkbox" value="New website"/><span>New website</span></label>
+<label><input name="need" type="checkbox" value="Redesign my current site"/><span>Redesign my current site</span></label>
+<label><input name="need" type="checkbox" value="SEO"/><span>SEO</span></label>
+<label><input name="need" type="checkbox" value="GEO (get recommended by AI)"/><span>GEO (get recommended by AI)</span></label>
+<label><input name="need" type="checkbox" value="Website Rental"/><span>Website Rental</span></label>
+<label><input name="need" type="checkbox" value="Not sure yet"/><span>Not sure yet</span></label>
+</div>
+</fieldset>
+<label class="qi-f"><span>Budget</span><select name="budget"><option value="">Not sure yet</option><option>Under NT$10,000</option><option>NT$10,000–30,000</option><option>NT$30,000–50,000</option><option>Over NT$50,000</option><option>Monthly rental</option></select></label>
+<label class="qi-f"><span>Anything else? (optional)</span><textarea name="note" placeholder="e.g. your current website, sites you like, when you want to launch" rows="3"></textarea></label>
+<div class="qi-actions">
+<button class="btn-line qi-line" data-via="line" type="submit"><span>Send via LINE</span></button>
+<button class="btn-secondary qi-mail" data-via="mail" type="submit">Send via Email</button>
+</div>
+<p aria-live="polite" class="qi-note" role="status">We tidy up your answers into a message; just press send in LINE or your email app.</p>
+</form>
 <div class="contact-cta-divider"><span>or</span></div>
 <p class="contact-cta-lead">Ready to start? Fill in our full project questionnaire (about 8–12 minutes, in Chinese) to describe your brand and requirements in one go and save rounds of revisions. Answer "not sure" for anything you haven't decided yet.</p>
 <a class="btn-secondary contact-cta-form" href="https://forms.gle/fuvoujuHqNtrMmYK7" rel="noopener" target="_blank">Fill in the project questionnaire ↗</a>
@@ -197,7 +221,7 @@
 </div>
 </div>
 </div>
-<div class="sp-related reveal" style="margin-bottom:20px"><h2 class="sp-h2 sp-h2--sm">Real Projects</h2><ul><li><a href="/en/works/imassage/">iMassage: migrated from Weebly to WordPress with every page, service price list and contact detail intact →</a></li><li><a href="/en/works/xiaofang/">Xiaofang Light &amp; Shadow (Kaohsiung photography team): a multi-page website built from scratch, with portfolio, courses and three locations →</a></li><li><a href="/en/works/chinese-win/">Chinese Win Studio (education brand): member login, automatic access after online payment, course material sales and essay grading in one website →</a></li></ul></div>
+<div class="sp-related reveal" style="margin-bottom:20px"><h2 class="sp-h2 sp-h2--sm">Real Projects</h2><ul><li><a href="/en/works/imassage/">iMassage: migrated from Weebly to WordPress with every page, service price list and contact detail intact →</a></li><li><a href="/en/works/xiaofang/">Xiaofang Light &amp; Shadow (Kaohsiung photography team): a multi-page website built from scratch, with portfolio, courses and three locations →</a></li><li><a href="/en/works/wenyu/">Wen Yu Badminton Hall (sports venue): online court availability and booking for 8 courts, fixed weekly booking membership, coach courses and a badminton guide →</a></li><li><a href="/en/works/chinese-win/">Chinese Win Studio (education brand): member login, automatic access after online payment, course material sales and essay grading in one website →</a></li></ul></div>
 <div class="sp-related reveal"><h2 class="sp-h2 sp-h2--sm">Related Links</h2><ul><li><a href="/en/services/">Services →</a></li><li><a href="/en/pricing/">Pricing &amp; Plans →</a></li><li><a href="/en/works/">Portfolio →</a></li><li><a href="/en/taichung-web-design/">Taichung Web Design →</a></li></ul></div>
 </div>
 </section>
@@ -217,6 +241,6 @@
 <div class="footer-status"><span class="status-dot"></span> Taking new projects · Based in Taiwan · Mon–Fri 09:00–18:00 (GMT+8)</div>
 </div>
 </footer>
-<script defer="" src="/assets/dist/site.min.js?v=bb53a16909"></script>
+<script defer="" src="/assets/dist/site.min.js?v=ff204ae469"></script>
 </body>
 </html>
