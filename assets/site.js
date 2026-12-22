@@ -1,6 +1,6 @@
 /* 英文版（/en/）用的介面文字 */
 var YC_EN = /^en/i.test(document.documentElement.lang || '');
-var YC_TX = {"工具載入的時間比平常久，可能是網路比較慢。": "The tool is taking longer than usual to load; your connection may be slow.", "重新載入": "Reload", "直接開啟工具 ↗": "Open the tool directly ↗", "工具載入中…": "Loading tool…", "切換為深色模式": "Switch to dark mode", "切換為淺色模式": "Switch to light mode", "會員選單": "Member menu", "會員登入": "Sign in", "會員登入或註冊": "Sign in or sign up", "會員專區": "Member area", "會員專區選單": "Member area menu", "我的網站": "My website", "網站編輯器": "Website editor", "管理後台": "Admin", "切換 Google 帳號": "Switch Google account", "登出": "Sign out", "首頁": "Home", "服務": "Services", "方案": "Plans", "網站租用": "Rental", "LINE 諮詢": "LINE", "選單": "Menu", "主要分頁": "Main tabs", "返回上一頁": "Back", "本文目錄": "In this article", "本頁目錄": "On this page", "段": "sections", "回到頂端": "Back to top", "搜尋網站": "Search this site", "常用搜尋": "Popular searches", "找不到相關頁面，換個關鍵字試試，或直接問我們。": "No matching pages. Try another keyword, or just ask us.", "搜尋服務、價格、文章、工具…": "Search services, pricing, articles, tools…", "關閉": "Close"};
+var YC_TX = {"工具載入的時間比平常久，可能是網路比較慢。": "The tool is taking longer than usual to load; your connection may be slow.", "重新載入": "Reload", "直接開啟工具 ↗": "Open the tool directly ↗", "工具載入中…": "Loading tool…", "切換為深色模式": "Switch to dark mode", "切換為淺色模式": "Switch to light mode", "會員選單": "Member menu", "會員登入": "Sign in", "會員登入或註冊": "Sign in or sign up", "會員專區": "Member area", "會員專區選單": "Member area menu", "我的網站": "My website", "網站編輯器": "Website editor", "管理後台": "Admin", "切換 Google 帳號": "Switch Google account", "登出": "Sign out", "首頁": "Home", "服務": "Services", "方案": "Plans", "網站租用": "Rental", "LINE 諮詢": "LINE", "SEO 優化": "SEO", "選單": "Menu", "主要分頁": "Main tabs", "返回上一頁": "Back", "本文目錄": "In this article", "本頁目錄": "On this page", "段": "sections", "回到頂端": "Back to top", "搜尋網站": "Search this site", "常用搜尋": "Popular searches", "找不到相關頁面，換個關鍵字試試，或直接問我們。": "No matching pages. Try another keyword, or just ask us.", "搜尋服務、價格、文章、工具…": "Search services, pricing, articles, tools…", "關閉": "Close"};
 function ycT(s) { return (YC_EN && YC_TX[s]) || s; }
 
 
@@ -611,13 +611,13 @@ function ycT(s) { return (YC_EN && YC_TX[s]) || s; }
     var root = me ? new URL(me.src.indexOf('/assets/dist/') > -1 ? '../../' : '../', me.src).href : location.origin + '/';
     var rel = location.href.indexOf(root) === 0 ? location.href.slice(root.length).split(/[?#]/)[0] : '';
     var rel0 = rel.replace(/^en\//, '');
-    var cur = (rel0 === '' || rel0 === 'index.html') ? 'home' : /^pricing\//.test(rel0) ? 'plans' : /^rental\//.test(rel0) ? 'rental' : '';
+    var cur = (rel0 === '' || rel0 === 'index.html') ? 'home' : /^services\/(seo-performance|geo-optimization)\//.test(rel0) ? 'seo' : /^rental\//.test(rel0) ? 'rental' : '';
     var lineA = document.querySelector('a.line-float');
     var ico = function (d) { return '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
     var tabs = [
         { k: 'home', href: root + (YC_EN ? 'en/' : ''), label: ycT('首頁'), icon: ico('<path d="M3 11l9-7 9 7"/><path d="M5 10v10h5v-6h4v6h5V10"/>') },
-        { k: 'plans', href: root + (YC_EN ? 'en/' : '') + 'pricing/#tab-plans', label: ycT('方案'), icon: ico('<path d="M4 5h16v14H4z"/><path d="M8 9h8M8 13h5"/><path d="M15.5 15.5l1.5 1.5 3-3"/>') },
         { k: 'rental', href: root + (YC_EN ? 'en/' : '') + 'rental/', label: ycT('網站租用'), icon: ico('<rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 21h8M12 17v4"/>') },
+        { k: 'seo', href: root + (YC_EN ? 'en/' : '') + 'services/seo-performance/', label: ycT('SEO 優化'), icon: ico('<circle cx="11" cy="11" r="6.5"/><path d="M20 20l-4.2-4.2"/><path d="M8.5 11.5l1.8 1.8 3.2-3.6"/>') },
         { k: 'line', href: lineA ? lineA.getAttribute('href') : '', label: ycT('LINE 諮詢'), icon: lineA && lineA.querySelector('svg') ? lineA.querySelector('svg').outerHTML.replace(/width="\d+"/, 'width="24"').replace(/height="\d+"/, 'height="24"') : '' },
         { k: 'menu', label: ycT('選單'), icon: ico('<path d="M4 7h16M4 12h16M4 17h16"/>') }
     ];

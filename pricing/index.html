@@ -63,7 +63,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <script id="yc-webfont">/* 字型等頁面顯示後才下載，主要內容不用等字型 */(function(){var u="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&family=Cinzel:wght@500&family=Noto+Serif+TC:wght@600&display=swap";function a(){var l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l);}if(document.readyState==="complete")a();else addEventListener("load",function(){setTimeout(a,0);});})();</script>
     <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&family=Cinzel:wght@500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="../assets/dist/site.min.css?v=3f9f4e2c89">
+<link rel="stylesheet" href="../assets/dist/site.min.css?v=805c02bb1b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -242,7 +242,8 @@
     var root = document.documentElement, loader = document.getElementById('page-loader');
     if (!loader) return;
     /* 開場動畫只在首頁播放：從搜尋或分享連結直接進到其他頁面的人，不用等動畫 */
-    if (!/^\/(en\/)?(index\.html)?$/.test(location.pathname)) { loader.parentNode.removeChild(loader); return; }
+    /* 開場動畫已停用：首屏一打開就直接顯示（要恢復，把下一行拿掉即可） */
+    loader.parentNode.removeChild(loader); return;
     try { if (sessionStorage.getItem('yc-loader-seen')) { loader.parentNode.removeChild(loader); return; } sessionStorage.setItem('yc-loader-seen', '1'); } catch (e) {}
     root.classList.add('is-loading');
     var start = Date.now(), MIN = 3200, MAX = 4500, closed = false;  /* 3.2 秒剛好播完標誌與標語動畫 */
@@ -282,13 +283,13 @@
         </a>
 
         <ul class="nav-links">
-            <li><a href="../services/" class="nav-link">服務項目</a></li>
             <li class="nav-dd"><a href="../rental/" class="nav-link" aria-haspopup="true">網站租用</a><ul class="nav-sub"><li><a href="../rental/">網站租用說明</a></li><li><a href="../rental/templates/">版型展示</a></li><li><a href="../industries/">行業網站</a></li></ul></li>
+            <li class="nav-dd"><a href="../services/seo-performance/" class="nav-link" aria-haspopup="true">SEO／AI 優化</a><ul class="nav-sub"><li><a href="../rental/">網站租用</a></li><li><a href="../services/seo-performance/">SEO 優化</a></li><li><a href="../services/geo-optimization/">GEO 優化<small>被 AI 推薦</small></a></li><li><a href="../services/brand-website/">品牌客製網站</a></li><li><a href="../services/ecommerce-website/">電商網站</a></li><li><a href="../services/">全部服務<small>服務總覽</small></a></li></ul></li>
             <li><a href="../works/" class="nav-link">作品集</a></li>
-            <li><a href="../pricing/" class="nav-link active" aria-current="page">方案</a></li>
-            <li><a href="../articles/" class="nav-link">文章</a></li>
+            <li><a href="../pricing/" class="nav-link active" aria-current="page">定價</a></li>
             <li class="nav-dd"><a href="../seo/" class="nav-link" aria-haspopup="true">免費工具</a><ul class="nav-sub"><li><a href="../seo/">SEO 檢測</a></li><li><a href="../geo/">GEO 檢測<small>AI 可見度</small></a></li><li><a href="../tools/image-compress/">圖片壓縮</a></li><li><a href="../tools/">全部工具<small>工具總覽</small></a></li></ul></li>
             <li><a href="../about/" class="nav-link">關於</a></li>
+            <li><a href="../contact/" class="nav-link">聯絡</a></li>
         </ul>
 
         <div class="nav-right">
@@ -307,11 +308,11 @@
 <!-- Mobile Menu -->
 <div id="mobile-menu" aria-label="網站選單">
     <button class="mobile-close" onclick="toggleMobileMenu()" aria-label="關閉選單">✕</button>
-    <a class="mobile-nav-btn" href="../services/">服務項目</a>
     <a class="mobile-nav-btn" href="../rental/">網站租用</a>
-    <a class="mobile-nav-btn" href="../industries/">行業網站</a>
+    <a class="mobile-nav-btn" href="../services/seo-performance/">SEO／AI 優化</a>
+    <a class="mobile-nav-btn" href="../services/">全部服務</a>
     <a class="mobile-nav-btn" href="../works/">作品集</a>
-    <a class="mobile-nav-btn" href="../pricing/" aria-current="page">方案</a>
+    <a class="mobile-nav-btn" href="../pricing/">定價</a>
     <a class="mobile-nav-btn" href="../articles/">文章</a>
     <a class="mobile-nav-btn" href="../seo/">SEO 檢測</a>
     <a class="mobile-nav-btn" href="../geo/">GEO 檢測</a>
@@ -327,7 +328,7 @@
         <div class="breadcrumb reveal" role="navigation" aria-label="麵包屑"><a href="../">首頁</a><span aria-hidden="true">›</span><span aria-current="page">定價</span></div>
         
         <p class="section-eyebrow reveal">Pricing / 服務定價</p>
-        <h1 class="section-title reveal decode-text" data-original="網頁設計價格與方案.">網頁設計價格<br>與方案.</h1>
+        <h1 class="section-title decode-text" data-original="網頁設計價格與方案.">網頁設計價格<br>與方案.</h1>
         <p class="sp-lede reveal">公開網頁設計價格：形象網站價格、電商與 SEO 的參考區間如下，架設網站費用與網站製作報價會依頁數與功能調整。客製網站是一次性買斷、無強制月費，所有方案都可客製化組合；想用月租方式先上線，可以看<a href="../rental/">網站租用</a>（每月 {{yc:from}} 起，使用我們設計的版型、內容自己填）。</p>
 
 
@@ -337,15 +338,15 @@
         <div class="pc-incl reveal"><p class="pc-incl-h">每個客製網站都包含</p><ul class="pc-base pc-base--compact reveal"><li title="用 YC 設計好的版型，換成你的品牌配色與字體；可加購客製插圖與動畫。"><strong>依品牌配色與風格設計</strong></li><li title="RWD 響應式設計，上線前做跨裝置測試驗收。"><strong>電腦、平板、手機都好看</strong></li><li title="驗收後移交網站檔案與相關帳號控制權。"><strong>網站檔案完整交給你</strong></li><li title="一次買斷；之後要不要找我們維護，你自己決定。"><strong>不綁約、無強制月費</strong></li><li title="含 Bug 修正與基礎圖文微調。"><strong>上線後 30 天免費保固</strong></li><li title="簽約付 30%，驗收無誤上線前付 70%。"><strong>分兩期付款</strong></li></ul></div>
         <h2 class="sr-only">網頁設計方案與價格</h2>
         <div class="pricing-tabs reveal" style="margin-top: 40px;">
-            <button class="pricing-tab active magnetic" data-tab="plans" onclick="switchTab('plans')">依狀況選方案</button>
-            <button class="pricing-tab magnetic" data-tab="compare" onclick="switchTab('compare')">網站方案比較</button>
+            <button class="pricing-tab active magnetic" data-tab="rental" onclick="switchTab('rental')">網站租用</button>
+            <button class="pricing-tab magnetic" data-tab="plans" onclick="switchTab('plans')">依狀況選方案</button>
+            <button class="pricing-tab magnetic" data-tab="compare" onclick="switchTab('compare')">網站方案</button>
             <button class="pricing-tab magnetic" data-tab="list" onclick="switchTab('list')">單項服務價格</button>
             <button class="pricing-tab magnetic" data-tab="monthly" onclick="switchTab('monthly')">年約與月費</button>
-            <button class="pricing-tab magnetic" data-tab="rental" onclick="switchTab('rental')">網站租用</button>
         </div>
 
         <!-- Tab：依你的狀況選方案 -->
-        <div id="tab-plans" class="pricing-panel active">
+        <div id="tab-plans" class="pricing-panel">
             <p class="yp-geo"><strong>先用一句話懂 SEO 與 GEO：</strong>SEO 讓 Google 找得到你，GEO 讓 ChatGPT、Gemini 這些 AI 回答問題時也會提到你。不論網站在哪個階段，我們都先顧好 Google，再讓 AI 也推薦你。先選你現在的狀況：</p>
             <div class="yp-pick" role="group" aria-label="選擇你現在的狀況">
                 <button type="button" class="yp-pick-b is-on" data-track="new" aria-pressed="true"><span class="yp-pick-n">01</span><b>還沒有網站</b><small>從 0 開始，一次做對</small></button>
@@ -632,7 +633,6 @@
             </div>
             <p class="sp-note">已經有網站、只想做其中幾項？上面每一項都可以單獨購買。想先用月租方式上線，請看「網站租用」分頁。</p>
         </div>
-        </div>
 
         <!-- Tab 3: 月費制 -->
         <div id="tab-monthly" class="pricing-panel">
@@ -658,17 +658,6 @@
                         <li>出問題時可以<strong>還原到任何一天</strong></li>
                     </ul>
                     <div class="plan-footer">一年一約，資料多一層保障</div>
-                </div>
-                <div class="plan-card reveal tilt-card">
-                    <div class="plan-eyebrow">Monthly / 月費</div>
-                    <div class="plan-name">商業資料月報</div>
-                    <div class="plan-subtitle">NT$800／月</div>
-                    <ul class="plan-items">
-                        <li>每月<strong>固定資料清洗</strong>與整理（訂單 / 庫存 / 帳務）</li>
-                        <li>自動產出<strong>月報表</strong>（Excel / PDF）</li>
-                        <li>異常數字<strong>提醒與簡要說明</strong></li>
-                    </ul>
-                    <div class="plan-footer">按月計費，持續幫你整理商業資料</div>
                 </div>
                 <div class="plan-card reveal tilt-card" style="grid-column: 1 / -1;">
                     <div class="plan-eyebrow">Yearly / 年約</div>
@@ -716,7 +705,7 @@
 <!-- /yc:calc -->
         </div>
         <!-- Tab：網站租用 -->
-        <div id="tab-rental" class="pricing-panel">
+        <div id="tab-rental" class="pricing-panel active">
         <h2 class="sp-h2">網站租用</h2>
         <div class="sp-price reveal"><table><tbody><tr><td>網站租用．一頁版（預先設計的版型、線上編輯器、發佈與維護、每月網站體檢、線上購買（綠界收款）、GA4 流量統計；所有內容在同一頁，含價目、照片、常見問題、最新消息等區塊）</td><td class="sp-price-v">{{yc:single_label}}</td></tr><tr><td>{{yc:single_year_row}}</td><td class="sp-price-v">{{yc:single_year}}／年</td></tr><tr><td>網站租用．多頁版（同上，另有關於、價目、照片、消息、常見問題、聯絡等獨立頁面，可自選）</td><td class="sp-price-v">{{yc:multi_label}}</td></tr><tr><td>{{yc:multi_year_row}}</td><td class="sp-price-v">{{yc:multi_year}}／年</td></tr><tr><td>進階功能（加購，一頁版、多頁版都能加：預約行事曆讓客人直接選時段、額滿自動擋；自訂程式碼與嵌入，經審核後放進網站；多人協作，最多 5 人一起編輯）</td><td class="sp-price-v">每月加 {{yc:pro_month}}（一次付 12 個月加 {{yc:pro_year}}）</td></tr></tbody></table>
             <p class="sp-note">自己登入填寫內容、我們負責上線與維護，適合想先有專業網站的中小企業。<a href="../rental/">了解網站租用 →</a></p></div>
@@ -932,6 +921,6 @@
         </div>
     </div>
 </footer>
-<script src="../assets/dist/site.min.js?v=ff204ae469" defer></script>
+<script src="../assets/dist/site.min.js?v=dbf5ffd44d" defer></script>
 </body>
 </html>

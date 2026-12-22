@@ -2009,14 +2009,14 @@ html.yc-s-open { overflow: hidden; }
   #mobile-menu .yc-search-m { display: flex; align-items: center; gap: 10px; width: 100%; font: inherit; cursor: pointer; text-align: left; }
 }
 
-/* ── 頁面最上方的標題區：不等程式捲動偵測，畫面一出來就用 CSS 淡入（主要內容更快出現）。起點用 0.01 而不是 0：完全透明的元素不算「已顯示」，會讓測速以為內容很晚才出現 ── */
+/* ── 頁面最上方的標題區：不淡入，畫面一出來就直接顯示（原本用 CSS 淡入（主要內容更快出現）。起點用 0.01 而不是 0：完全透明的元素不算「已顯示」，會讓測速以為內容很晚才出現 ── */
 @keyframes ycHeroIn { from { opacity: 0.01; transform: translateY(24px); } to { opacity: 1; transform: none; } }
 .section-pad > .breadcrumb.reveal, .section-pad > .section-eyebrow.reveal, .section-pad > .section-title.reveal,
 .section-pad > .sp-lede.reveal, .section-pad > .article-meta.reveal, .section-pad > .sp-actions.reveal, .section-pad > .article-body.reveal,
 .section-pad > .works-note.reveal, .section-pad > .works-filter-bar.reveal, .section-pad > .shot-figure.reveal, .section-pad > .sp-facts.reveal, .section-pad > .reveal:not([class*=" "]):nth-child(-n+5),
 .works-list > .work-item.reveal:nth-child(-n+2), .articles-list > .article-card.reveal:nth-child(-n+2), .about-grid > .reveal:first-child,
 .contact-grid > .reveal, .section-pad > .contact-cta-box.reveal, .section-pad > .contact-sidebar.reveal, #page-contact .reveal, .rh-hero .reveal {
-  opacity: 1; transform: none; animation: ycHeroIn 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;  /* backwards：播完後回到一般樣式，滑鼠立體傾斜效果才不會被蓋掉 */
+  opacity: 1; transform: none; animation: none; transition: none;  /* backwards：播完後回到一般樣式，滑鼠立體傾斜效果才不會被蓋掉 */
 }
 .section-pad > .section-eyebrow.reveal { animation-delay: 0.04s; }
 .section-pad > .section-title.reveal { animation-delay: 0.08s; }
@@ -2542,3 +2542,54 @@ body > nav { view-transition-name: yc-nav; }
 .qi-note{font-size:13px;color:var(--text-dim,#9C9686);margin:0}
 .qi-note.is-err{color:#e88}
 @media (max-width:600px){.qi-row{grid-template-columns:1fr}}
+/* ── 首頁首屏：兩條路選擇卡 ── */
+.rh-paths{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:4px 0 14px}
+.rh-path{display:flex;flex-direction:column;gap:8px;padding:22px 22px 20px;border:1px solid var(--border);border-radius:var(--r-card,14px);background:rgba(var(--accent-rgb),.035)}
+.rh-path:hover{border-color:rgba(var(--accent-rgb),.55)}
+.rh-path-k{margin:0;font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:600}
+.rh-path-t{margin:0;font-family:var(--f-ui);font-size:19px;line-height:1.45;color:var(--text-bright);font-weight:700}
+.rh-path-t b{color:var(--accent);white-space:nowrap}
+.rh-path-d{margin:0 0 6px;font-size:14.5px;line-height:1.7;color:var(--text-dim);flex:1}
+.rh-path-btn{align-self:stretch;justify-content:center;text-align:center;margin:0}
+.rh-path-alt{font-size:13.5px;color:var(--text);text-decoration:underline;text-decoration-color:rgba(var(--accent-rgb),.5);text-underline-offset:4px}
+.rh-path-alt:hover{color:var(--accent)}
+.rh-custom{margin:0 0 22px;font-size:14px;color:var(--text-dim)}
+.rh-custom a{color:var(--accent);white-space:nowrap}
+.rh-h1{white-space:normal}
+@media (max-width:1024px){.rh-paths{order:4}.rh-custom{order:5}.rh-check{order:6}.rh-art{order:7}}
+@media (max-width:640px){.rh-paths{grid-template-columns:1fr;gap:12px}.rh-path{padding:18px}.rh-path-t{font-size:18px}}
+.rh-stage-li{display:flex;flex-direction:column}
+.rh-stage-li>a:first-child{flex:1}
+.rh-stage-alt{display:block;margin-top:10px;font-size:13.5px;color:var(--text-dim);text-decoration:underline;text-decoration-color:rgba(var(--accent-rgb),.45);text-underline-offset:4px}
+.rh-stage-alt:hover{color:var(--accent)}
+/* ── 首頁服務：兩張主卡 ── */
+.rh-svc2{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
+.rh-svc2-card{display:flex;flex-direction:column;gap:10px;padding:30px 28px;border:1px solid var(--border);border-radius:var(--r-card,14px);color:inherit;text-decoration:none;transition:border-color .25s,transform .25s}
+.rh-svc2-card:hover{border-color:rgba(var(--accent-rgb),.6);transform:translateY(-2px)}
+.rh-svc2-k{font-size:13px;letter-spacing:.12em;color:var(--accent);font-weight:600}
+.rh-svc2-t{font-family:var(--f-display);font-size:26px;line-height:1.35;color:var(--text-bright);font-weight:600}
+.rh-svc2-d{font-size:15px;line-height:1.8;color:var(--text-dim);flex:1}
+.rh-svc2-p{display:flex;justify-content:space-between;align-items:center;font-weight:700;color:var(--accent);padding-top:12px;border-top:1px solid var(--border)}
+.rh-svc2-p i{font-style:normal}
+.rh-svc2-more{margin-top:22px;font-size:14.5px;color:var(--text-dim)}
+.rh-svc2-more a{color:var(--text)}
+.rh-svc2-more .rh-svc2-all{margin-left:14px;color:var(--accent)}
+@media (max-width:760px){.rh-svc2{grid-template-columns:1fr}.rh-svc2-card{padding:24px 20px}.rh-svc2-t{font-size:22px}}
+.rh-h1--paths{font-size:clamp(30px,3.05vw,46px)}
+.rh-h1 .nw{white-space:nowrap}
+.rh-hero:has(.rh-paths){grid-template-columns:minmax(0,6fr) minmax(0,5.4fr)}
+@media (min-width:641px){
+.rh-paths{grid-template-rows:auto auto 1fr auto auto;row-gap:0}
+.rh-path{display:grid;grid-row:span 5;grid-template-rows:subgrid;row-gap:8px}
+.rh-path-btn{align-self:end}
+}
+.nav-links .nav-link{white-space:nowrap}
+html[lang="en"] .nav-links{gap:clamp(14px,1.6vw,26px)}
+@media (max-width:1200px){html[lang="en"] .nav-cta{padding-left:14px;padding-right:14px;letter-spacing:0}html[lang="en"] .nav-right{gap:10px}}
+.footer-nav{flex-wrap:wrap;row-gap:12px}
+.rh-cap{max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rh-stage-list .rh-stage-li>a:first-child{height:auto;flex:1}
+.rh-stage-list a.rh-stage-alt{position:static;height:auto;display:block;padding:0;margin-top:10px;background:none;border:0;border-radius:0;transform:none;gap:0}
+.rh-stage-list a.rh-stage-alt::before{display:none}
+.rh-stage-list a.rh-stage-alt:hover{background:none;transform:none;color:var(--accent)}
+@media (max-width:760px){.rh-stage-list a.rh-stage-alt{display:block;padding:0 0 0 4px}}

@@ -63,7 +63,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
     <script id="yc-webfont">/* 字型等頁面顯示後才下載，主要內容不用等字型 */(function(){var u="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&family=Cinzel:wght@500&family=Noto+Serif+TC:wght@600&display=swap";function a(){var l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l);}if(document.readyState==="complete")a();else addEventListener("load",function(){setTimeout(a,0);});})();</script>
     <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&family=Cinzel:wght@500&family=Noto+Serif+TC:wght@600&display=swap" rel="stylesheet"></noscript>
-<link rel="stylesheet" href="../../assets/dist/site.min.css?v=3f9f4e2c89">
+<link rel="stylesheet" href="../../assets/dist/site.min.css?v=805c02bb1b">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
@@ -184,7 +184,8 @@
     var root = document.documentElement, loader = document.getElementById('page-loader');
     if (!loader) return;
     /* 開場動畫只在首頁播放：從搜尋或分享連結直接進到其他頁面的人，不用等動畫 */
-    if (!/^\/(en\/)?(index\.html)?$/.test(location.pathname)) { loader.parentNode.removeChild(loader); return; }
+    /* 開場動畫已停用：首屏一打開就直接顯示（要恢復，把下一行拿掉即可） */
+    loader.parentNode.removeChild(loader); return;
     try { if (sessionStorage.getItem('yc-loader-seen')) { loader.parentNode.removeChild(loader); return; } sessionStorage.setItem('yc-loader-seen', '1'); } catch (e) {}
     root.classList.add('is-loading');
     var start = Date.now(), MIN = 3200, MAX = 4500, closed = false;  /* 3.2 秒剛好播完標誌與標語動畫 */
@@ -224,13 +225,13 @@
         </a>
 
         <ul class="nav-links">
-            <li><a href="../../services/" class="nav-link">服務項目</a></li>
             <li class="nav-dd"><a href="../../rental/" class="nav-link" aria-haspopup="true">網站租用</a><ul class="nav-sub"><li><a href="../../rental/">網站租用說明</a></li><li><a href="../../rental/templates/">版型展示</a></li><li><a href="../../industries/">行業網站</a></li></ul></li>
+            <li class="nav-dd"><a href="../../services/seo-performance/" class="nav-link" aria-haspopup="true">SEO／AI 優化</a><ul class="nav-sub"><li><a href="../../rental/">網站租用</a></li><li><a href="../../services/seo-performance/">SEO 優化</a></li><li><a href="../../services/geo-optimization/">GEO 優化<small>被 AI 推薦</small></a></li><li><a href="../../services/brand-website/">品牌客製網站</a></li><li><a href="../../services/ecommerce-website/">電商網站</a></li><li><a href="../../services/">全部服務<small>服務總覽</small></a></li></ul></li>
             <li><a href="../../works/" class="nav-link">作品集</a></li>
-            <li><a href="../../pricing/" class="nav-link">方案</a></li>
-            <li><a href="../../articles/" class="nav-link">文章</a></li>
-            <li class="nav-dd"><a href="../../tools/" class="nav-link active" aria-current="page" aria-haspopup="true">免費工具</a><ul class="nav-sub"><li><a href="../../seo/">SEO 檢測</a></li><li><a href="../../geo/">GEO 檢測<small>AI 可見度</small></a></li><li><a href="../../tools/image-compress/">圖片壓縮</a></li><li><a href="../../tools/">全部工具<small>工具總覽</small></a></li></ul></li>
+            <li><a href="../../pricing/" class="nav-link">定價</a></li>
+            <li class="nav-dd"><a href="../../seo/" class="nav-link" aria-haspopup="true">免費工具</a><ul class="nav-sub"><li><a href="../../seo/">SEO 檢測</a></li><li><a href="../../geo/">GEO 檢測<small>AI 可見度</small></a></li><li><a href="../../tools/image-compress/">圖片壓縮</a></li><li><a href="../../tools/">全部工具<small>工具總覽</small></a></li></ul></li>
             <li><a href="../../about/" class="nav-link">關於</a></li>
+            <li><a href="../../contact/" class="nav-link">聯絡</a></li>
         </ul>
 
         <div class="nav-right">
@@ -249,11 +250,11 @@
 <!-- Mobile Menu -->
 <div id="mobile-menu" aria-label="網站選單">
     <button class="mobile-close" onclick="toggleMobileMenu()" aria-label="關閉選單">✕</button>
-    <a class="mobile-nav-btn" href="../../services/">服務項目</a>
     <a class="mobile-nav-btn" href="../../rental/">網站租用</a>
-    <a class="mobile-nav-btn" href="../../industries/">行業網站</a>
+    <a class="mobile-nav-btn" href="../../services/seo-performance/">SEO／AI 優化</a>
+    <a class="mobile-nav-btn" href="../../services/">全部服務</a>
     <a class="mobile-nav-btn" href="../../works/">作品集</a>
-    <a class="mobile-nav-btn" href="../../pricing/">方案</a>
+    <a class="mobile-nav-btn" href="../../pricing/">定價</a>
     <a class="mobile-nav-btn" href="../../articles/">文章</a>
     <a class="mobile-nav-btn" href="../../seo/">SEO 檢測</a>
     <a class="mobile-nav-btn" href="../../geo/">GEO 檢測</a>
@@ -268,7 +269,7 @@
     <div class="container section-pad">
         <div class="breadcrumb reveal" role="navigation" aria-label="麵包屑"><a href="../../">首頁</a><span aria-hidden="true">›</span><a href="../../learn/">問題說明中心</a><span aria-hidden="true">›</span><span aria-current="page">結構化資料（Schema.org）是什麼？</span></div>
         <p class="section-eyebrow reveal">Help Center / AI 搜尋</p>
-        <h1 class="section-title reveal">結構化資料（Schema.org）是什麼？</h1>
+        <h1 class="section-title">結構化資料（Schema.org）是什麼？</h1>
         <p class="sp-lede reveal">結構化資料是寫在網頁程式碼裡、給機器看的標籤，用來標明「這是一家烘焙坊、地址在哪、幾點營業」。客人看不到，但搜尋引擎和 AI 能更準確地讀取。</p>
         <div class="article-body reveal">
             <h2 class="sp-h2">白話解釋</h2>
@@ -323,6 +324,6 @@
         </div>
     </div>
 </footer>
-<script src="../../assets/dist/site.min.js?v=ff204ae469" defer></script>
+<script src="../../assets/dist/site.min.js?v=dbf5ffd44d" defer></script>
 </body>
 </html>

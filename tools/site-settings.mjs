@@ -219,7 +219,14 @@ export function tokens(s, eff) {
   const labelHtml = (m) => (E.early ? '<strong>早鳥價 ' + money(m) + '／月</strong>（至 ' + E.until + '）' : '<strong>' + money(m) + '／月</strong>');
   const terms = (m) => (E.early ? '早鳥價每月新台幣 ' + num(m) + ' 元（至 ' + E.until + '）' : '每月新台幣 ' + num(m) + ' 元');
   const termsYear = (m, y) => { const k = y / m; return '一次付 12 個月' + (Number.isInteger(k) && k < 12 ? '只收 ' + k + ' 個月' : '') + '，即新台幣 ' + num(y) + ' 元'; };
+  // 首頁與定價頁用的套裝起價：都從報價試算的價目算出來，改價目就會跟著變
+  const Q = normalize(s).quote || { items: [], plans: [] };
+  const ip = (id, pl) => { const x = (Q.items || []).find((i) => i.id === id); return x && x.p && x.p[pl] != null ? x.p[pl] : 0; };
+  const pA = ((Q.plans || []).find((p) => p.id === 'A') || {}).price || 0;
+  const startFrom = pA + ['copy', 'geoschema', 'geobot', 'geollms', 'geogbp'].reduce((t, id) => t + ip(id, 'A'), 0);
   return {
+    start_from: money(startFrom), seo_from: money(ip('seorep', 'N')), geo_from: money(ip('geopack', 'N')),
+    start_num: String(startFrom), seo_num: String(ip('seorep', 'N')), geo_num: String(ip('geopack', 'N')), custom_num: String(pA),
     from: money(sm), multi_from: money(mm),
     single_label: label(sm), multi_label: label(mm),
     single_label_html: labelHtml(sm), multi_label_html: labelHtml(mm),

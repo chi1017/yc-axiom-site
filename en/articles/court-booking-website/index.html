@@ -64,7 +64,7 @@
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <script id="yc-webfont">/* 字型等頁面顯示後才下載，主要內容不用等字型 */(function(){var u="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Instrument+Sans:wght@400;500;600&family=Space+Mono:wght@400;700&family=Cinzel:wght@500&family=Noto+Serif+TC:wght@600&display=swap";function a(){var l=document.createElement("link");l.rel="stylesheet";l.href=u;document.head.appendChild(l);}if(document.readyState==="complete")a();else addEventListener("load",function(){setTimeout(a,0);});})();</script>
 <noscript><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&amp;family=Instrument+Sans:wght@400;500;600&amp;family=Space+Mono:wght@400;700&amp;family=Cinzel:wght@500&amp;family=Noto+Serif+TC:wght@600&amp;display=swap" rel="stylesheet"/></noscript>
-<link href="/assets/dist/site.min.css?v=3f9f4e2c89" rel="stylesheet"/>
+<link href="/assets/dist/site.min.css?v=805c02bb1b" rel="stylesheet"/>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://yc-axiom.pages.dev/en/"}, {"@type": "ListItem", "position": 2, "name": "Articles", "item": "https://yc-axiom.pages.dev/en/articles/"}, {"@type": "ListItem", "position": 3, "name": "How to build a court booking website", "item": "https://yc-axiom.pages.dev/en/articles/court-booking-website/"}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How is a booking website different from a booking app?", "acceptedAnswer": {"@type": "Answer", "text": "A website needs no app store listing and no download; players just open the link. Once added to the home screen it feels much like an app. For most venues a website is enough, and it costs far less."}}, {"@type": "Question", "name": "Can booking be limited to members?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. You can let non-members book only a few days ahead, or open booking to members only, depending on how the venue is run."}}, {"@type": "Question", "name": "How does the venue manage bookings?", "acceptedAnswer": {"@type": "Answer", "text": "Staff use an admin account to see each day's bookings, confirm member payments and activate memberships, and book on behalf of players who call in."}}, {"@type": "Question", "name": "We already have a website. Can we just add booking?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. We review the current site's structure first. If the existing site is hard to change, rebuilding is sometimes cheaper."}}]}</script>
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Article", "headline": "How to Build an Online Booking Website for a Badminton Court or Sports Venue: 7 Key Points from the Wen Yu Badminton Hall Case in Taichung", "description": "Players keep asking \"any courts free?\" Seven key points for building an online booking website for badminton halls, table tennis halls and sports venues: open courts, time slots and pricing, cancellation rules, membership tiers, sign-in, payment and activation, and adding to the home screen, with a real case from Wen Yu Badminton Hall in Shengang, Taichung.", "author": {"@type": "Organization", "name": "YC AXIOM"}, "publisher": {"@type": "Organization", "name": "YC AXIOM", "logo": {"@type": "ImageObject", "url": "https://yc-axiom.pages.dev/og-image.png"}}, "mainEntityOfPage": "https://yc-axiom.pages.dev/en/articles/court-booking-website/", "image": "https://yc-axiom.pages.dev/images/works/real-wenyu.webp", "keywords": "badminton court booking system, venue booking website, sports venue booking, court membership system, Taichung web design", "about": ["Venue booking system", "Running a badminton hall"], "mentions": {"@type": "SportsActivityLocation", "name": "Wenyu Badminton Hall", "url": "https://we-nyu.com/"}, "url": "https://yc-axiom.pages.dev/en/articles/court-booking-website/", "datePublished": "2026-12-03", "dateModified": "2026-12-03"}</script>
@@ -89,7 +89,8 @@
     var root = document.documentElement, loader = document.getElementById('page-loader');
     if (!loader) return;
     /* 開場動畫只在首頁播放：從搜尋或分享連結直接進到其他頁面的人，不用等動畫 */
-    if (!/^\/(en\/)?(index\.html)?$/.test(location.pathname)) { loader.parentNode.removeChild(loader); return; }
+    /* 開場動畫已停用：首屏一打開就直接顯示（要恢復，把下一行拿掉即可） */
+    loader.parentNode.removeChild(loader); return;
     try { if (sessionStorage.getItem('yc-loader-seen')) { loader.parentNode.removeChild(loader); return; } sessionStorage.setItem('yc-loader-seen', '1'); } catch (e) {}
     root.classList.add('is-loading');
     var start = Date.now(), MIN = 3200, MAX = 4500, closed = false;  /* 3.2 秒剛好播完標誌與標語動畫 */
@@ -122,13 +123,13 @@
 </div>
 </a>
 <ul class="nav-links">
-<li><a class="nav-link" href="/en/services/">Services</a></li>
 <li class="nav-dd"><a aria-haspopup="true" class="nav-link" href="/en/rental/">Website Rental</a><ul class="nav-sub"><li><a href="/en/rental/">Rental Overview</a></li><li><a href="/en/rental/templates/">Template Gallery</a></li><li><a href="/en/industries/">Industry Websites</a></li></ul></li>
+<li class="nav-dd"><a aria-haspopup="true" class="nav-link" href="/en/services/seo-performance/">SEO &amp; AI</a><ul class="nav-sub"><li><a href="/en/rental/">Website Rental</a></li><li><a href="/en/services/seo-performance/">SEO optimization</a></li><li><a href="/en/services/geo-optimization/">GEO optimization<small>Get recommended by AI</small></a></li><li><a href="/en/services/brand-website/">Custom brand website</a></li><li><a href="/en/services/ecommerce-website/">E-commerce website</a></li><li><a href="/en/services/">All services<small>Overview</small></a></li></ul></li>
 <li><a class="nav-link" href="/en/works/">Portfolio</a></li>
-<li><a class="nav-link" href="/en/pricing/">Plans</a></li>
-<li><a aria-current="page" class="nav-link active" href="/en/articles/">Articles</a></li>
+<li><a class="nav-link" href="/en/pricing/">Pricing</a></li>
 <li class="nav-dd"><a aria-haspopup="true" class="nav-link" href="/seo/">Free Tools</a><ul class="nav-sub"><li><a href="/seo/">SEO Check</a></li><li><a href="/geo/">GEO Check<small>AI visibility</small></a></li><li><a href="/tools/image-compress/">Image Compressor</a></li><li><a href="/en/tools/">All Tools<small>Overview</small></a></li></ul></li>
 <li><a class="nav-link" href="/en/about/">About</a></li>
+<li><a class="nav-link" href="/en/contact/">Contact</a></li>
 </ul>
 <div class="nav-right">
 <a class="lang-toggle" href="/articles/court-booking-website/" hreflang="zh-Hant" lang="zh-Hant" aria-label="中文版">中文</a><a class="nav-cta magnetic" href="/en/contact/"><span class="cta-l">Free Consultation</span><span class="cta-s">Contact</span></a>
@@ -143,12 +144,12 @@
 <!-- Mobile Menu -->
 <div aria-label="Site menu" id="mobile-menu">
 <button aria-label="Close menu" class="mobile-close" onclick="toggleMobileMenu()">✕</button>
-<a class="mobile-nav-btn" href="/en/services/">Services</a>
 <a class="mobile-nav-btn" href="/en/rental/">Website Rental</a>
-<a class="mobile-nav-btn" href="/en/industries/">Industry Websites</a>
+<a class="mobile-nav-btn" href="/en/services/seo-performance/">SEO &amp; AI</a>
+<a class="mobile-nav-btn" href="/en/services/">All services</a>
 <a class="mobile-nav-btn" href="/en/works/">Portfolio</a>
-<a class="mobile-nav-btn" href="/en/pricing/">Plans</a>
-<a aria-current="page" class="mobile-nav-btn" href="/en/articles/">Articles</a>
+<a class="mobile-nav-btn" href="/en/pricing/">Pricing</a>
+<a class="mobile-nav-btn" href="/en/articles/">Articles</a>
 <a class="mobile-nav-btn" href="/seo/">SEO Check</a>
 <a class="mobile-nav-btn" href="/geo/">GEO Check</a>
 <a class="mobile-nav-btn" href="/en/tools/">All Free Tools</a>
@@ -160,7 +161,7 @@
 <div class="container section-pad">
 <div aria-label="Breadcrumb" class="breadcrumb reveal" role="navigation"><a href="/en/">Home</a><span aria-hidden="true">›</span><a href="/en/articles/">Articles</a><span aria-hidden="true">›</span><span aria-current="page">How to build a court booking website</span></div>
 <p class="section-eyebrow reveal">Guide / AI Search</p>
-<h1 class="section-title reveal">How to Build an Online Booking Website for a Badminton Court or Sports Venue: 7 Key Points from the Wen Yu Badminton Hall Case.</h1>
+<h1 class="section-title">How to Build an Online Booking Website for a Badminton Court or Sports Venue: 7 Key Points from the Wen Yu Badminton Hall Case.</h1>
 <div class="article-meta reveal" style="margin-top:20px;"><span>Booking system</span><span>Sports venues</span> <span>About 8 min read</span> <span>Updated: 2026/12/03</span></div>
 <div class="article-body reveal">
 <div class="sp-plain"><p><strong>In short:</strong> an online booking website for a badminton hall or sports venue should let players see open courts on their phone, pick time slots themselves and get prices calculated automatically, with cancellation rules and member discounts built into the system. With few courts, LINE is fine to start; with many daily bookings or a membership to grow, your own booking website makes sense, from about NT$15,000 depending on how complex the rules are.</p></div>
@@ -233,6 +234,6 @@
 <div class="footer-status"><span class="status-dot"></span> Taking new projects · Based in Taiwan · Mon–Fri 09:00–18:00 (GMT+8)</div>
 </div>
 </footer>
-<script defer="" src="/assets/dist/site.min.js?v=ff204ae469"></script>
+<script defer="" src="/assets/dist/site.min.js?v=dbf5ffd44d"></script>
 </body>
 </html>
