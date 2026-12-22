@@ -269,6 +269,6 @@
 <div class="footer-status"><span class="status-dot"></span> Taking new projects · Based in Taiwan · Mon–Fri 09:00–18:00 (GMT+8)</div>
 </div>
 </footer>
-<script defer="" src="/assets/dist/site.min.js?v=485f33c2ba"></script>
+<script>/* 主要內容畫出來之後才載入網站主程式，不和第一屏搶運算 */(function(){var src="/assets/dist/site.min.js?v=485f33c2ba",done=false;function go(){if(done)return;done=true;var e=document.createElement("script");e.src=src;document.body.appendChild(e);}if(window.PerformanceObserver&&PerformanceObserver.supportedEntryTypes&&PerformanceObserver.supportedEntryTypes.indexOf("largest-contentful-paint")>-1){new PerformanceObserver(function(){setTimeout(go,0)}).observe({type:"largest-contentful-paint",buffered:true});}else{requestAnimationFrame(function(){setTimeout(go,0)});}setTimeout(go,2500);})();</script>
 </body>
 </html>
