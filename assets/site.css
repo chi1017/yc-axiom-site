@@ -2595,3 +2595,5 @@ html[lang="en"] .nav-links{gap:clamp(14px,1.6vw,26px)}
 .rh-stage-list a.rh-stage-alt::before{display:none}
 .rh-stage-list a.rh-stage-alt:hover{background:none;transform:none;color:var(--accent)}
 @media (max-width:760px){.rh-stage-list a.rh-stage-alt{display:block;padding:0 0 0 4px}}
+
+@media (max-width: 768px) { .social-float { display: none !important; } }
