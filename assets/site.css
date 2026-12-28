@@ -2661,3 +2661,13 @@ html[lang="en"] .nav-links{gap:clamp(14px,1.6vw,26px)}
 /* 只有兩張卡時改成兩欄，避免右邊空一格 */
 @media (min-width: 901px) { .sp-grid:has(> :nth-child(2):last-child) { grid-template-columns: repeat(2, 1fr); } }
 @media (max-width:1360px){html[lang="en"] .nav-links{gap:clamp(12px,1.3vw,20px)}html[lang="en"] .nav-logo-sub{letter-spacing:.12em}}
+/* 示範網站頁：真實案例兩欄卡片 */
+.sc-real-acts { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; margin-top: auto; }
+.sc-real-case { font-size: 14px; color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(var(--accent-rgb), .4); padding-bottom: 2px; }
+.sc-real-case:hover { color: var(--accent-light); }
+@media (min-width: 900px) {
+  .sc-reals { grid-template-columns: repeat(2, 1fr); }
+  .sc-real { display: flex; flex-direction: column; }
+  .sc-real img { aspect-ratio: 5 / 2; height: auto; min-height: 0; }
+  .sc-real-b { flex: 1; }
+}
