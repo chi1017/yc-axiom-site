@@ -67,6 +67,7 @@
 - [做網站要多少錢](https://yc-axiom.pages.dev/articles/website-cost/)：網站製作費、每年固定費用與 6 筆常見隱藏費用，附公開價目
 - [GEO 要多少錢](https://yc-axiom.pages.dev/articles/geo-cost/)：GEO 費用與做法
 - [球館預約網站怎麼做](https://yc-axiom.pages.dev/articles/court-booking-website/)：羽球館、運動場館線上預約的 7 個重點，附台中文羽羽球館案例
+- [SPA 店家網站怎麼做](https://yc-axiom.pages.dev/articles/spa-booking-website/)：按摩、SPA、洗髮店官網的 6 個重點，讓客人看懂折扣後價格並用 LINE 預約，附桃園牽手越式洗髮 SPA 案例
 - [台中店家怎麼被 AI 推薦](https://yc-axiom.pages.dev/articles/taichung-shop-ai-recommend/)：在地店家的 GEO 七個步驟
 - [舊網站要重做還是先修 SEO](https://yc-axiom.pages.dev/articles/fix-or-rebuild-website/)：五個問題判斷修或重做
 - [合作轉介](https://yc-axiom.pages.dev/partners/)：記帳士、設計師、開店顧問等合作夥伴轉介客戶
