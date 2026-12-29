@@ -2671,3 +2671,7 @@ html[lang="en"] .nav-links{gap:clamp(14px,1.6vw,26px)}
   .sc-real img { aspect-ratio: 5 / 2; height: auto; min-height: 0; }
   .sc-real-b { flex: 1; }
 }
+@media (min-width: 900px) {
+  .sc-real:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
+  .sc-real:last-child:nth-child(odd) img { width: 55%; aspect-ratio: auto; object-fit: cover; }
+}
