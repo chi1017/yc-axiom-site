@@ -2675,3 +2675,6 @@ html[lang="en"] .nav-links{gap:clamp(14px,1.6vw,26px)}
   .sc-real:last-child:nth-child(odd) { grid-column: 1 / -1; flex-direction: row; }
   .sc-real:last-child:nth-child(odd) img { width: 55%; aspect-ratio: auto; object-fit: cover; }
 }
+/* 聯絡頁：Email 與電話並排 */
+.contact-info-row { display: flex; flex-wrap: wrap; gap: 0 40px; }
+.contact-info-row .contact-info-item { min-width: 0; }
